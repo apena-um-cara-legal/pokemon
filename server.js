@@ -91,6 +91,17 @@ const servidor = http.createServer(async (req, res) => {
     res.end('Página não encontrada')
 })
 
-servidor.listen(PORTA, () => {
-    console.log(`Arena Pokemon em http://localhost:${PORTA}`)
-})
+// ... todo o seu código anterior do servidor ...
+
+// Para a Vercel (Serverless)
+module.exports = servidor
+
+// Para rodar localmente no seu computador
+if (require.main === module) {
+    servidor.listen(PORTA, () => {
+        console.log(`Arena Pokemon em http://localhost:${PORTA}`)
+    })
+}
+
+
+
